@@ -1,0 +1,6 @@
+{
+  "hot_booking": "Hi {name}, thanks for getting in touch about {need}. We would like to set up a short consultation call on Google Meet or Microsoft Teams. Reply with two or three times that suit you and we will confirm one.",
+  "warm_followup": "Hi {name}, thanks for your message about {need}. A good first step is a short call to understand what you need. If that sounds useful, tell us when you are free and we will set it up.",
+  "clarify": "Hi {name}, thanks for reaching out. So we can point you to the right person, could you tell us {questions}?",
+  "cold_nurture": "Hi {name}, thanks for your message. If you want to talk about a project later, reply here and we will pick it up."
+}
