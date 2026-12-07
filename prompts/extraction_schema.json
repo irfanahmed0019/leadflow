@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lead_extraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "need",
+    "budget_inr",
+    "timeline_days",
+    "decision_maker",
+    "company",
+    "location",
+    "cold_signals"
+  ],
+  "properties": {
+    "need": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "budget_inr": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "timeline_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "decision_maker": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "company": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cold_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    }
+  }
+}
