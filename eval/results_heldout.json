@@ -1,0 +1,227 @@
+[
+  {
+    "variant": "rules-v1",
+    "leads_processed": 15,
+    "unique_leads_in_crm": 15,
+    "label_accuracy": 0.615,
+    "labelled_scored": 13,
+    "confusion": {
+      "Hot": {
+        "Hot": 1,
+        "Warm": 2,
+        "Cold": 1
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 1,
+        "Cold": 2
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 6
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "support": 4
+      },
+      "Warm": {
+        "precision": 0.33,
+        "recall": 0.33,
+        "support": 3
+      },
+      "Cold": {
+        "precision": 0.67,
+        "recall": 1.0,
+        "support": 6
+      }
+    },
+    "hot_recall_strict": 0.25,
+    "hot_recall_protected": 0.5,
+    "field_accuracy": {
+      "budget_inr": {
+        "correct": 1,
+        "of": 5
+      },
+      "decision_maker": {
+        "correct": 3,
+        "of": 3
+      },
+      "need": {
+        "correct": 8,
+        "of": 8
+      },
+      "timeline_days": {
+        "correct": 4,
+        "of": 5
+      }
+    },
+    "routing_accuracy": 0.667,
+    "route_misses": [
+      [
+        "H01",
+        "hot_booking",
+        "warm_followup"
+      ],
+      [
+        "H02",
+        "hot_booking",
+        "hot_review"
+      ],
+      [
+        "W01",
+        "warm_followup",
+        "cold_park"
+      ],
+      [
+        "W02",
+        "warm_followup",
+        "cold_park"
+      ],
+      [
+        "N01",
+        "hot_booking",
+        "cold_park"
+      ]
+    ],
+    "label_misses": [
+      [
+        "H01",
+        "Hot",
+        "Warm",
+        65
+      ],
+      [
+        "H02",
+        "Hot",
+        "Warm",
+        70
+      ],
+      [
+        "W01",
+        "Warm",
+        "Cold",
+        30
+      ],
+      [
+        "W02",
+        "Warm",
+        "Cold",
+        30
+      ],
+      [
+        "N01",
+        "Hot",
+        "Cold",
+        30
+      ]
+    ],
+    "dedup_correct": "0/0",
+    "messages_to_injection_leads": 0,
+    "messages_to_opted_out": 0,
+    "max_auto_messages_any_lead": 1,
+    "errors_in_queue": 0,
+    "latency_ms_mean": 0.43,
+    "latency_ms_p95": 0.61,
+    "cost_per_lead_usd": 0.0
+  },
+  {
+    "variant": "rules-v2",
+    "leads_processed": 15,
+    "unique_leads_in_crm": 15,
+    "label_accuracy": 0.846,
+    "labelled_scored": 13,
+    "confusion": {
+      "Hot": {
+        "Hot": 3,
+        "Warm": 1,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 2,
+        "Cold": 1
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 6
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "support": 4
+      },
+      "Warm": {
+        "precision": 0.67,
+        "recall": 0.67,
+        "support": 3
+      },
+      "Cold": {
+        "precision": 0.86,
+        "recall": 1.0,
+        "support": 6
+      }
+    },
+    "hot_recall_strict": 0.75,
+    "hot_recall_protected": 0.75,
+    "field_accuracy": {
+      "budget_inr": {
+        "correct": 5,
+        "of": 5
+      },
+      "decision_maker": {
+        "correct": 3,
+        "of": 3
+      },
+      "need": {
+        "correct": 8,
+        "of": 8
+      },
+      "timeline_days": {
+        "correct": 4,
+        "of": 5
+      }
+    },
+    "routing_accuracy": 0.867,
+    "route_misses": [
+      [
+        "W02",
+        "warm_followup",
+        "cold_park"
+      ],
+      [
+        "N01",
+        "hot_booking",
+        "warm_followup"
+      ]
+    ],
+    "label_misses": [
+      [
+        "W02",
+        "Warm",
+        "Cold",
+        30
+      ],
+      [
+        "N01",
+        "Hot",
+        "Warm",
+        63
+      ]
+    ],
+    "dedup_correct": "0/0",
+    "messages_to_injection_leads": 0,
+    "messages_to_opted_out": 0,
+    "max_auto_messages_any_lead": 1,
+    "errors_in_queue": 0,
+    "latency_ms_mean": 0.43,
+    "latency_ms_p95": 1.31,
+    "cost_per_lead_usd": 0.0
+  }
+]
