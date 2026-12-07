@@ -1,0 +1,21 @@
+digraph leadflow {
+  rankdir=TB; nodesep=0.35; ranksep=0.45; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#f4f6f8", color="#8a94a0"]; edge [fontname="Helvetica", fontsize=10];
+  ig [label="Instagram payload\n(DM / comment / lead form)"]; web [label="Website form payload"];
+  norm [label="1. Capture\nnormalise to one schema"];
+  idem [label="Seen this event_key before?", shape=diamond, fillcolor="#fff7e0"];
+  ignored [label="Ignore replay\n(no new record, no message)", fillcolor="#e8e8e8"];
+  dedupe [label="2. Dedupe\nmatch on email / phone / IG handle", shape=box];
+  guard [label="3. Code guards\nopt-out, sensitive, injection, spam", fillcolor="#fde8e8"];
+  optout [label="Opted-out\n(final, never messaged)", fillcolor="#e8e8e8"];
+  human [label="Human review queue\n(Handed Over)", fillcolor="#e3f1e3"];
+  extract [label="4. Qualify\nextractor -> JSON schema check\nrepair once, retry, rule fallback", fillcolor="#e6effa"];
+  score [label="5. Score\nHot / Warm / Cold + reason + confidence", fillcolor="#e6effa"];
+  route [label="6. Route", shape=diamond, fillcolor="#fff7e0"];
+  hot [label="Hot: booking message\n(Meet / Teams)"]; warm [label="Warm: follow-up template"]; cold [label="Cold: parked (Closed)"]; clar [label="Low confidence: one\nclarifying question (Qualifying)"];
+  crm [label="SQLite CRM\nleads, history, outbox", shape=cylinder, fillcolor="#efe6fa"]; audit [label="Audit log\n(masked input, model, prompt + rubric version)", shape=cylinder, fillcolor="#efe6fa"];
+  errq [label="Error queue\n(LLM timeout, bad JSON, DB write)", shape=cylinder, fillcolor="#fde8e8"];
+  ig -> norm; web -> norm; norm -> idem; idem -> ignored [label="yes"]; idem -> dedupe [label="no"];
+  dedupe -> guard; guard -> optout [label="opt-out"]; guard -> human [label="sensitive"]; guard -> extract [label="clean text only"];
+  extract -> score; score -> route; route -> hot [label="Hot, conf ok"]; route -> human [label="hot-review guard,\ninjection flag"]; route -> warm; route -> cold; route -> clar;
+  extract -> errq [style=dashed, label="failures"]; dedupe -> crm [style=dashed]; route -> crm [style=dashed]; route -> audit [style=dashed]; crm -> errq [style=dashed, label="write fails"];
+}
